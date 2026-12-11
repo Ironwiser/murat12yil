@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 
-// One observer for the page; revealed content stays visible across language changes.
-export function useScrollReveal() {
+// One observer per route; revealed content stays visible across language changes.
+export function useScrollReveal(routeKey) {
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (motion.matches || !("IntersectionObserver" in window)) return;
@@ -10,13 +10,12 @@ export function useScrollReveal() {
       ...document.querySelectorAll(
         [
           ".profile-block > *",
-          ".activity-photo",
-          ".activity-copy",
-          ".roster-heading",
-          ".roster-card",
-          ".quote-block",
-          ".group-footer",
-          ".footer-bottom",
+          ".sectors-heading",
+          ".sector-grid > li",
+          ".affiliates-block > *",
+          ".sector-page .activity-photo",
+          ".sector-page .activity-copy",
+          ".site-footer",
         ].join(","),
       ),
     ];
@@ -69,5 +68,5 @@ export function useScrollReveal() {
         element.style.removeProperty("--reveal-delay");
       });
     };
-  }, []);
+  }, [routeKey]);
 }
